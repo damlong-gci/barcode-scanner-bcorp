@@ -1,0 +1,1099 @@
+{
+  "project_path": "/Users/damianlong/Downloads/GCI_stuff-1",
+  "total_files": 10,
+  "total_functions": 52,
+  "total_classes": 9,
+  "files": {
+    "manage_stores.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/manage_stores.py",
+      "functions": [
+        {
+          "name": "main",
+          "line_number": 329,
+          "args": [],
+          "decorators": [],
+          "docstring": "Main interactive interface.",
+          "returns": false
+        },
+        {
+          "name": "__init__",
+          "line_number": 15,
+          "args": [
+            "self",
+            "database_file"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "_get_quality_rating",
+          "line_number": 19,
+          "args": [
+            "self",
+            "score"
+          ],
+          "decorators": [],
+          "docstring": "Convert numeric score to quality rating.",
+          "returns": true
+        },
+        {
+          "name": "_migrate_old_database",
+          "line_number": 34,
+          "args": [
+            "self",
+            "store_patterns"
+          ],
+          "decorators": [],
+          "docstring": "Migrate old database format to include scores.",
+          "returns": true
+        },
+        {
+          "name": "load_database",
+          "line_number": 56,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Load store database from file or create default.",
+          "returns": false
+        },
+        {
+          "name": "save_database",
+          "line_number": 79,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Save store database to file.",
+          "returns": false
+        },
+        {
+          "name": "add_store",
+          "line_number": 85,
+          "args": [
+            "self",
+            "store_name",
+            "prefixes",
+            "patterns",
+            "description",
+            "score"
+          ],
+          "decorators": [],
+          "docstring": "Add a new store to the database.\n\nArgs:\n    store_name (str): Name of the store\n    prefixes (list): List of specific barcode prefixes (e.g., ['12345', '12346'])\n    patterns (list): List of general patterns (e.g., ['123'])\n    description (str): Description of the store\n    score (float): Quality/confidence score (1.0-10.0, where 10 is highest confidence)",
+          "returns": false
+        },
+        {
+          "name": "add_prefix_to_store",
+          "line_number": 120,
+          "args": [
+            "self",
+            "store_name",
+            "prefix"
+          ],
+          "decorators": [],
+          "docstring": "Add a new prefix to an existing store.",
+          "returns": true
+        },
+        {
+          "name": "add_pattern_to_store",
+          "line_number": 134,
+          "args": [
+            "self",
+            "store_name",
+            "pattern"
+          ],
+          "decorators": [],
+          "docstring": "Add a new pattern to an existing store.",
+          "returns": true
+        },
+        {
+          "name": "remove_store",
+          "line_number": 148,
+          "args": [
+            "self",
+            "store_name"
+          ],
+          "decorators": [],
+          "docstring": "Remove a store from the database.",
+          "returns": true
+        },
+        {
+          "name": "list_stores",
+          "line_number": 158,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "List all stores in the database.",
+          "returns": false
+        },
+        {
+          "name": "test_barcode",
+          "line_number": 204,
+          "args": [
+            "self",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Test a barcode against the current database.",
+          "returns": false
+        },
+        {
+          "name": "interactive_add_store",
+          "line_number": 245,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Interactive mode to add a new store.",
+          "returns": false
+        },
+        {
+          "name": "update_store_score",
+          "line_number": 287,
+          "args": [
+            "self",
+            "store_name",
+            "new_score"
+          ],
+          "decorators": [],
+          "docstring": "Update the score for an existing store.",
+          "returns": true
+        },
+        {
+          "name": "get_stores_by_quality",
+          "line_number": 306,
+          "args": [
+            "self",
+            "min_score"
+          ],
+          "decorators": [],
+          "docstring": "Get stores above a minimum quality score.",
+          "returns": true
+        }
+      ],
+      "classes": [
+        {
+          "name": "StoreDatabaseManager",
+          "line_number": 12,
+          "methods": [
+            "__init__",
+            "_get_quality_rating",
+            "_migrate_old_database",
+            "load_database",
+            "save_database",
+            "add_store",
+            "add_prefix_to_store",
+            "add_pattern_to_store",
+            "remove_store",
+            "list_stores",
+            "test_barcode",
+            "interactive_add_store",
+            "update_store_score",
+            "get_stores_by_quality"
+          ],
+          "docstring": "Manages the store barcode database."
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "json",
+          "alias": null,
+          "line": 7
+        },
+        {
+          "type": "import",
+          "name": "os",
+          "alias": null,
+          "line": 8
+        },
+        {
+          "type": "from_import",
+          "module": "barcode_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 9
+        },
+        {
+          "type": "from_import",
+          "module": "barcode_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 207
+        },
+        {
+          "type": "from_import",
+          "module": "barcode_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 71
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "realtime_scanner.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/realtime_scanner.py",
+      "functions": [
+        {
+          "name": "main",
+          "line_number": 336,
+          "args": [],
+          "decorators": [],
+          "docstring": "Main function to run the real-time barcode scanner.",
+          "returns": false
+        },
+        {
+          "name": "__init__",
+          "line_number": 18,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "draw_popup_overlay",
+          "line_number": 27,
+          "args": [
+            "self",
+            "frame",
+            "store_info",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Draw a popup overlay with store information and score.",
+          "returns": true
+        },
+        {
+          "name": "scan_camera_realtime",
+          "line_number": 148,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Scan barcodes from camera feed with automatic detection and pop-up overlays.",
+          "returns": true
+        }
+      ],
+      "classes": [
+        {
+          "name": "RealTimeBarcodeScanner",
+          "line_number": 15,
+          "methods": [
+            "__init__",
+            "draw_popup_overlay",
+            "scan_camera_realtime"
+          ],
+          "docstring": "Real-time barcode scanner with automatic detection and pop-up displays."
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "cv2",
+          "alias": null,
+          "line": 7
+        },
+        {
+          "type": "import",
+          "name": "numpy",
+          "alias": "np",
+          "line": 8
+        },
+        {
+          "type": "from_import",
+          "module": "pyzbar",
+          "names": [
+            "pyzbar"
+          ],
+          "line": 9
+        },
+        {
+          "type": "from_import",
+          "module": "PIL",
+          "names": [
+            "Image"
+          ],
+          "line": 10
+        },
+        {
+          "type": "from_import",
+          "module": "barcode_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 11
+        },
+        {
+          "type": "import",
+          "name": "time",
+          "alias": null,
+          "line": 12
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "test_scanner.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/test_scanner.py",
+      "functions": [
+        {
+          "name": "create_sample_barcodes",
+          "line_number": 12,
+          "args": [],
+          "decorators": [],
+          "docstring": "Create sample barcode images for testing.",
+          "returns": false
+        },
+        {
+          "name": "run_tests",
+          "line_number": 64,
+          "args": [],
+          "decorators": [],
+          "docstring": "Run basic tests on the barcode scanner.",
+          "returns": false
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "type": "import",
+          "name": "qrcode",
+          "alias": null,
+          "line": 7
+        },
+        {
+          "type": "from_import",
+          "module": "PIL",
+          "names": [
+            "Image",
+            "ImageDraw",
+            "ImageFont"
+          ],
+          "line": 8
+        },
+        {
+          "type": "import",
+          "name": "os",
+          "alias": null,
+          "line": 9
+        },
+        {
+          "type": "from_import",
+          "module": "barcode_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 66
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "test_simple.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/test_simple.py",
+      "functions": [
+        {
+          "name": "run_basic_tests",
+          "line_number": 9,
+          "args": [],
+          "decorators": [],
+          "docstring": "Run basic tests on the store identification functionality.",
+          "returns": true
+        },
+        {
+          "name": "demo_functionality",
+          "line_number": 58,
+          "args": [],
+          "decorators": [],
+          "docstring": "Demonstrate the functionality with some examples.",
+          "returns": false
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "type": "from_import",
+          "module": "simple_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 6
+        },
+        {
+          "type": "from_import",
+          "module": "simple_scanner",
+          "names": [
+            "SimpleBarcodeScanner"
+          ],
+          "line": 63
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "camera_test.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/camera_test.py",
+      "functions": [
+        {
+          "name": "test_camera",
+          "line_number": 9,
+          "args": [],
+          "decorators": [],
+          "docstring": "Test camera functionality and provide diagnostics.",
+          "returns": true
+        },
+        {
+          "name": "main",
+          "line_number": 63,
+          "args": [],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "type": "import",
+          "name": "cv2",
+          "alias": null,
+          "line": 6
+        },
+        {
+          "type": "import",
+          "name": "sys",
+          "alias": null,
+          "line": 7
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "barcode_scanner.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/barcode_scanner.py",
+      "functions": [
+        {
+          "name": "main",
+          "line_number": 316,
+          "args": [],
+          "decorators": [],
+          "docstring": "Main function to handle command line arguments and run the scanner.",
+          "returns": false
+        },
+        {
+          "name": "__init__",
+          "line_number": 22,
+          "args": [
+            "self",
+            "database_file"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "_load_default_database",
+          "line_number": 39,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Load the default store identification database.",
+          "returns": false
+        },
+        {
+          "name": "identify_store",
+          "line_number": 86,
+          "args": [
+            "self",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Identify the store based on barcode data.\n\nArgs:\n    barcode_data (str): The decoded barcode string\n    \nReturns:\n    dict: Store information or None if not found",
+          "returns": true
+        },
+        {
+          "name": "__init__",
+          "line_number": 150,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "scan_image",
+          "line_number": 153,
+          "args": [
+            "self",
+            "image_path"
+          ],
+          "decorators": [],
+          "docstring": "Scan barcode from an image file.\n\nArgs:\n    image_path (str): Path to the image file\n    \nReturns:\n    list: List of detected barcodes with store information",
+          "returns": true
+        },
+        {
+          "name": "scan_camera",
+          "line_number": 198,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Scan barcodes from camera feed in real-time.",
+          "returns": true
+        },
+        {
+          "name": "print_results",
+          "line_number": 288,
+          "args": [
+            "self",
+            "results"
+          ],
+          "decorators": [],
+          "docstring": "Print barcode scan results in a formatted way.",
+          "returns": true
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClothingStoreIdentifier",
+          "line_number": 19,
+          "methods": [
+            "__init__",
+            "_load_default_database",
+            "identify_store"
+          ],
+          "docstring": "Identifies clothing stores based on barcode data."
+        },
+        {
+          "name": "BarcodeScanner",
+          "line_number": 147,
+          "methods": [
+            "__init__",
+            "scan_image",
+            "scan_camera",
+            "print_results"
+          ],
+          "docstring": "Handles barcode scanning from images and camera."
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "cv2",
+          "alias": null,
+          "line": 9
+        },
+        {
+          "type": "import",
+          "name": "numpy",
+          "alias": "np",
+          "line": 10
+        },
+        {
+          "type": "from_import",
+          "module": "pyzbar",
+          "names": [
+            "pyzbar"
+          ],
+          "line": 11
+        },
+        {
+          "type": "from_import",
+          "module": "PIL",
+          "names": [
+            "Image"
+          ],
+          "line": 12
+        },
+        {
+          "type": "import",
+          "name": "argparse",
+          "alias": null,
+          "line": 13
+        },
+        {
+          "type": "import",
+          "name": "sys",
+          "alias": null,
+          "line": 14
+        },
+        {
+          "type": "import",
+          "name": "os",
+          "alias": null,
+          "line": 15
+        },
+        {
+          "type": "import",
+          "name": "time",
+          "alias": null,
+          "line": 16
+        },
+        {
+          "type": "import",
+          "name": "json",
+          "alias": null,
+          "line": 27
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "code_analyzer.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/code_analyzer.py",
+      "functions": [
+        {
+          "name": "__init__",
+          "line_number": 16,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "analyze_file",
+          "line_number": 19,
+          "args": [
+            "self",
+            "file_path"
+          ],
+          "decorators": [],
+          "docstring": "Analyze a Python file and extract metadata",
+          "returns": true
+        },
+        {
+          "name": "analyze_project",
+          "line_number": 72,
+          "args": [
+            "self",
+            "project_dir"
+          ],
+          "decorators": [],
+          "docstring": "Analyze entire project directory",
+          "returns": true
+        }
+      ],
+      "classes": [
+        {
+          "name": "CodeMetadataAnalyzer",
+          "line_number": 13,
+          "methods": [
+            "__init__",
+            "analyze_file",
+            "analyze_project"
+          ],
+          "docstring": "Analyze Python code and extract comprehensive metadata"
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "ast",
+          "alias": null,
+          "line": 7
+        },
+        {
+          "type": "import",
+          "name": "inspect",
+          "alias": null,
+          "line": 8
+        },
+        {
+          "type": "import",
+          "name": "json",
+          "alias": null,
+          "line": 9
+        },
+        {
+          "type": "from_import",
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ],
+          "line": 10
+        },
+        {
+          "type": "from_import",
+          "module": "typing",
+          "names": [
+            "Dict",
+            "List",
+            "Any"
+          ],
+          "line": 11
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "git_metadata_extractor.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/git_metadata_extractor.py",
+      "functions": [
+        {
+          "name": "__init__",
+          "line_number": 15,
+          "args": [
+            "self",
+            "repo_path"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "get_file_history",
+          "line_number": 18,
+          "args": [
+            "self",
+            "file_path"
+          ],
+          "decorators": [],
+          "docstring": "Get commit history for a specific file",
+          "returns": true
+        },
+        {
+          "name": "get_file_stats",
+          "line_number": 44,
+          "args": [
+            "self",
+            "file_path"
+          ],
+          "decorators": [],
+          "docstring": "Get file statistics from git",
+          "returns": true
+        }
+      ],
+      "classes": [
+        {
+          "name": "GitMetadataExtractor",
+          "line_number": 12,
+          "methods": [
+            "__init__",
+            "get_file_history",
+            "get_file_stats"
+          ],
+          "docstring": "Extract metadata from git repository"
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "subprocess",
+          "alias": null,
+          "line": 7
+        },
+        {
+          "type": "import",
+          "name": "json",
+          "alias": null,
+          "line": 8
+        },
+        {
+          "type": "from_import",
+          "module": "datetime",
+          "names": [
+            "datetime"
+          ],
+          "line": 9
+        },
+        {
+          "type": "from_import",
+          "module": "typing",
+          "names": [
+            "Dict",
+            "List"
+          ],
+          "line": 10
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "simple_scanner.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/simple_scanner.py",
+      "functions": [
+        {
+          "name": "main",
+          "line_number": 165,
+          "args": [],
+          "decorators": [],
+          "docstring": "Main function to handle command line arguments and run the scanner.",
+          "returns": false
+        },
+        {
+          "name": "__init__",
+          "line_number": 17,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "identify_store",
+          "line_number": 63,
+          "args": [
+            "self",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Identify the store based on barcode data.\n\nArgs:\n    barcode_data (str): The decoded barcode string\n    \nReturns:\n    dict: Store information or None if not found",
+          "returns": true
+        },
+        {
+          "name": "list_supported_stores",
+          "line_number": 110,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "List all supported stores and their patterns.",
+          "returns": false
+        },
+        {
+          "name": "__init__",
+          "line_number": 125,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "scan_manual_input",
+          "line_number": 128,
+          "args": [
+            "self",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Identify store from manually entered barcode data.\n\nArgs:\n    barcode_data (str): The barcode string to analyze\n    \nReturns:\n    dict: Store information result",
+          "returns": true
+        },
+        {
+          "name": "print_result",
+          "line_number": 147,
+          "args": [
+            "self",
+            "result"
+          ],
+          "decorators": [],
+          "docstring": "Print barcode scan result in a formatted way.",
+          "returns": false
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClothingStoreIdentifier",
+          "line_number": 14,
+          "methods": [
+            "__init__",
+            "identify_store",
+            "list_supported_stores"
+          ],
+          "docstring": "Identifies clothing stores based on barcode data."
+        },
+        {
+          "name": "SimpleBarcodeScanner",
+          "line_number": 122,
+          "methods": [
+            "__init__",
+            "scan_manual_input",
+            "print_result"
+          ],
+          "docstring": "Handles barcode identification from manual input."
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "argparse",
+          "alias": null,
+          "line": 9
+        },
+        {
+          "type": "import",
+          "name": "sys",
+          "alias": null,
+          "line": 10
+        },
+        {
+          "type": "import",
+          "name": "os",
+          "alias": null,
+          "line": 11
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    },
+    "advanced_scanner.py": {
+      "file_path": "/Users/damianlong/Downloads/GCI_stuff-1/advanced_scanner.py",
+      "functions": [
+        {
+          "name": "main",
+          "line_number": 381,
+          "args": [],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "__init__",
+          "line_number": 20,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": null,
+          "returns": false
+        },
+        {
+          "name": "_check_notification_support",
+          "line_number": 30,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Check if system notifications are supported.",
+          "returns": true
+        },
+        {
+          "name": "send_desktop_notification",
+          "line_number": 48,
+          "args": [
+            "self",
+            "store_info",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Send a desktop notification about the detected store.",
+          "returns": true
+        },
+        {
+          "name": "draw_enhanced_popup",
+          "line_number": 81,
+          "args": [
+            "self",
+            "frame",
+            "store_info",
+            "barcode_data"
+          ],
+          "decorators": [],
+          "docstring": "Draw an enhanced popup with animations and better styling.",
+          "returns": true
+        },
+        {
+          "name": "scan_camera_with_popups",
+          "line_number": 232,
+          "args": [
+            "self"
+          ],
+          "decorators": [],
+          "docstring": "Main scanning function with enhanced pop-ups and notifications.",
+          "returns": true
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdvancedBarcodeScanner",
+          "line_number": 17,
+          "methods": [
+            "__init__",
+            "_check_notification_support",
+            "send_desktop_notification",
+            "draw_enhanced_popup",
+            "scan_camera_with_popups"
+          ],
+          "docstring": "Advanced barcode scanner with multiple notification methods."
+        }
+      ],
+      "imports": [
+        {
+          "type": "import",
+          "name": "cv2",
+          "alias": null,
+          "line": 7
+        },
+        {
+          "type": "import",
+          "name": "numpy",
+          "alias": "np",
+          "line": 8
+        },
+        {
+          "type": "from_import",
+          "module": "pyzbar",
+          "names": [
+            "pyzbar"
+          ],
+          "line": 9
+        },
+        {
+          "type": "from_import",
+          "module": "PIL",
+          "names": [
+            "Image"
+          ],
+          "line": 10
+        },
+        {
+          "type": "from_import",
+          "module": "barcode_scanner",
+          "names": [
+            "ClothingStoreIdentifier"
+          ],
+          "line": 11
+        },
+        {
+          "type": "import",
+          "name": "time",
+          "alias": null,
+          "line": 12
+        },
+        {
+          "type": "import",
+          "name": "sys",
+          "alias": null,
+          "line": 13
+        },
+        {
+          "type": "import",
+          "name": "os",
+          "alias": null,
+          "line": 14
+        },
+        {
+          "type": "import",
+          "name": "win10toast",
+          "alias": null,
+          "line": 40
+        },
+        {
+          "type": "from_import",
+          "module": "win10toast",
+          "names": [
+            "ToastNotifier"
+          ],
+          "line": 73
+        }
+      ],
+      "constants": [],
+      "complexity_score": 0
+    }
+  }
+}

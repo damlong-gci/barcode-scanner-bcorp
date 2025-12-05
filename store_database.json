@@ -1,0 +1,37 @@
+{
+  "Patagonia": {
+    "prefixes": [
+      "1906966",
+      "1917431"
+    ],
+    "patterns": [],
+    "description": "Outdoor Apparel",
+    "score": 7.8,
+    "quality_rating": "Very Good",
+    "bcorp_certified": true
+  },
+  "Nike": {
+    "prefixes": [
+      "0194498",
+      "0888409",
+      "0197591",
+      "19759",
+      "019759"
+    ],
+    "patterns": [],
+    "description": "Shoe and Apparel Store",
+    "score": 5.32,
+    "quality_rating": "Fair",
+    "bcorp_certified": false
+  },
+  "Brandi Melvil": {
+    "prefixes": [
+      "0700348"
+    ],
+    "patterns": [],
+    "description": "Luxury Goods and Attire",
+    "score": 1.0,
+    "quality_rating": "Very Poor",
+    "bcorp_certified": false
+  }
+}

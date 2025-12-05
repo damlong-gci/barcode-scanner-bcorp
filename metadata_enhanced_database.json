@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "created": "2025-12-05T00:00:00Z",
+    "last_updated": "2025-12-05T12:00:00Z",
+    "total_stores": 3,
+    "total_prefixes": 7,
+    "scan_statistics": {
+      "total_scans": 0,
+      "successful_matches": 0,
+      "unknown_barcodes": 0
+    }
+  },
+  "stores": {
+    "Patagonia": {
+      "prefixes": ["1906966", "1917431"],
+      "patterns": [],
+      "description": "Outdoor Apparel",
+      "score": 7.8,
+      "quality_rating": "Very Good",
+      "bcorp_certified": true,
+      "metadata": {
+        "added_date": "2025-12-01T10:00:00Z",
+        "last_scanned": null,
+        "scan_count": 0,
+        "confidence_history": [],
+        "source": "manual_entry",
+        "verified_by": "user"
+      }
+    },
+    "Nike": {
+      "prefixes": ["0194498", "0888409", "0197591", "19759", "019759"],
+      "patterns": [],
+      "description": "Shoe and Apparel Store",
+      "score": 5.32,
+      "quality_rating": "Fair",
+      "bcorp_certified": false,
+      "metadata": {
+        "added_date": "2025-12-01T10:00:00Z",
+        "last_scanned": "2025-12-04T15:37:00Z",
+        "scan_count": 5,
+        "confidence_history": ["medium", "medium", "high"],
+        "source": "manual_entry",
+        "verified_by": "camera_scan"
+      }
+    }
+  }
+}

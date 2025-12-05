@@ -1,0 +1,39 @@
+{
+  "session_stats": {
+    "total_scans": 2,
+    "successful_matches": 2,
+    "unknown_barcodes": 0,
+    "session_start": "2025-12-05T13:25:07.861321"
+  },
+  "scan_history": [
+    {
+      "timestamp": "2025-12-05T13:25:07.861322",
+      "barcode_data": "0197591525217",
+      "barcode_type": "EAN13",
+      "store_name": "Nike",
+      "confidence": "medium",
+      "score": 5.32,
+      "bcorp_certified": false,
+      "detection_time_ms": 45.0,
+      "frame_width": 1920,
+      "frame_height": 1080,
+      "camera_fps": 30.0,
+      "scan_session_id": "20251205_132507"
+    },
+    {
+      "timestamp": "2025-12-05T13:25:07.861327",
+      "barcode_data": "1906966123456",
+      "barcode_type": "EAN13",
+      "store_name": "Patagonia",
+      "confidence": "high",
+      "score": 7.8,
+      "bcorp_certified": true,
+      "detection_time_ms": 32.0,
+      "frame_width": 1920,
+      "frame_height": 1080,
+      "camera_fps": 30.0,
+      "scan_session_id": "20251205_132507"
+    }
+  ],
+  "export_time": "2025-12-05T13:25:07.861343"
+}
